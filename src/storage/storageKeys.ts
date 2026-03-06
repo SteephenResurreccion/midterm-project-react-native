@@ -1,0 +1,5 @@
+export const STORAGE_KEYS = {
+  SAVED_JOBS: "SAVED_JOBS_V1",
+  THEME: "THEME_V1",
+  HAS_SEEN_LANDING: "HAS_SEEN_LANDING_V1",
+} as const;

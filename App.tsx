@@ -1,20 +1,30 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from "react";
+import { NavigationContainer } from "@react-navigation/native";
+import { ThemeProvider, useTheme } from "./src/context/ThemeContext";
+import { JobsProvider } from "./src/context/JobsContext";
+import { SavedJobsProvider } from "./src/context/SavedJobsContext";
+import { buildNavigationTheme } from "./src/theme/navigationTheme";
+import AppNavigator from "./src/app/AppNavigator";
 
-export default function App() {
+function AppShell() {
+  const { theme } = useTheme();
+  const navTheme = buildNavigationTheme(theme);
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer theme={navTheme}>
+      <JobsProvider>
+        <SavedJobsProvider>
+          <AppNavigator />
+        </SavedJobsProvider>
+      </JobsProvider>
+    </NavigationContainer>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default function App() {
+  return (
+    <ThemeProvider>
+      <AppShell />
+    </ThemeProvider>
+  );
+}
